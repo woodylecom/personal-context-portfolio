@@ -67,10 +67,12 @@ personal-context-portfolio/
 │                                   updated/stability/scope convention
 ├── tools/
 │   └── validate.py              ← frontmatter + local-link validator
-├── examples/                    ← filled-out examples for three personas
+├── examples/                    ← filled-out examples for four personas
 │   ├── knowledge-worker/          (canonical frontmatter example)
 │   ├── executive/
-│   └── entrepreneur/
+│   ├── entrepreneur/
+│   └── household/                 (personal/family life — the worked example of
+│                                   personal-use.md: household labels + minors redaction)
 ├── wiring/                      ← guides for connecting your portfolio to AI tools
 │   ├── mcp-resource.md            (worked filesystem MCP config)
 │   ├── cursor.md

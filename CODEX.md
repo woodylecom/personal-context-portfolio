@@ -8,7 +8,7 @@ Project `AGENTS.md` is canonical when present. Otherwise follow the workspace ro
 
 ## 1. Project Overview
 
-Personal_Context_Portfolio is a **public, forkable, MIT-licensed template kit** — not running software. The deliverable is markdown: ten core templates + five optional modules, interview protocols, three filled example personas, wiring guides for connecting a finished portfolio into various AI tools, and one Python validator (`tools/validate.py`, stdlib-only, no dependencies to install).
+Personal_Context_Portfolio is a **public, forkable, MIT-licensed template kit** — not running software. The deliverable is markdown: ten core templates + five optional modules, interview protocols, four filled example personas, wiring guides for connecting a finished portfolio into various AI tools, and one Python validator (`tools/validate.py`, stdlib-only, no dependencies to install).
 
 It is also a **dependency of `Companion_Template`** (the Second-Nature project) — this kit is the intended "who the user is" onboarding-interview layer that project consumes. Changes here can have downstream effects there.
 
@@ -17,7 +17,7 @@ Codex is especially useful here for:
 - broad grep/search across 78+ markdown files (consistency checks, dead-link hunts, terminology drift)
 - running `tools/validate.py` and interpreting its output
 - verifying frontmatter conformance across every file that opts into it
-- checking the three example personas stay structurally aligned with the ten core templates after a template changes
+- checking the four example personas stay structurally aligned with the ten core templates after a template changes
 - reconciling `04_DATA/project_manifest.json` milestone claims against actual file state
 
 ---
@@ -60,7 +60,7 @@ If the project's extended control docs are missing, fall back to root canonicals
 
 ## 4. Project-Specific Guidance
 
-- Treat the ten core templates (`templates/*.md`) as the source of truth for structure; the three example personas (`examples/knowledge-worker/`, `examples/executive/`, `examples/entrepreneur/`) are downstream and must stay consistent with them.
+- Treat the ten core templates (`templates/*.md`) as the source of truth for structure; the four example personas (`examples/knowledge-worker/`, `examples/executive/`, `examples/entrepreneur/`, `examples/household/`) are downstream and must stay consistent with them.
 - The five optional modules (`unknowns.md`, `voice-anti-examples.md`, `operational-boundaries.md`, `current-state.md`, `personal-use.md`) follow the same frontmatter and referencing convention as the core ten — if you add a new optional module, wire it into `README.md`'s module list and `LOAD-PROTOCOL.md`'s task table, not just `templates/`.
 - `tools/validate.py` checks frontmatter shape (`updated`/`stability`/`scope`) and local links — it does not check voice, redaction discipline, or whether an example is still representative. Those need a direct read.
 - When manual follow-up is required, recommend tool, model family, reasoning mode, and reasoning effort.
@@ -71,7 +71,7 @@ If the project's extended control docs are missing, fall back to root canonicals
 
 Codex is often the right choice for this project when:
 
-- a template change needs to be checked for ripple effects across all three examples and the wiring guides
+- a template change needs to be checked for ripple effects across all four examples and the wiring guides
 - verifying `tools/validate.py` still passes after a batch of edits
 - auditing frontmatter conformance across every file that has opted in
 - checking cross-references (README's file table, LOAD-PROTOCOL's task table, MAINTENANCE's cadence table) still agree with what's actually on disk
@@ -88,7 +88,7 @@ python tools/validate.py
 Run from the project root (or pass the path explicitly). A clean run reports `All checks passed.` with a file count. Also useful:
 
 - `grep -rn "^---$"` (or equivalent) to enumerate which files currently carry frontmatter
-- diff the three example personas against the ten core templates' headings to catch structural drift after a template edit
+- diff the four example personas against the ten core templates' headings to catch structural drift after a template edit
 - `git status`/`git diff` before/after edits — this repo has real git history and eventually ships publicly, so keep the working tree clean of anything not meant to be committed
 
 However:

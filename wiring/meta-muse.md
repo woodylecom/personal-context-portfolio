@@ -41,6 +41,14 @@ Only `identity.md` and `preferences-and-constraints.md` are required — the [mi
    - lines that look like minors, medical, contact or government-ID details (heuristic — it prints file and line, never the text),
    - outputs over the soft size budget (`--memory-budget`, `--soul-budget`; defaults 8,000 and 4,000 characters).
    Fix the *source* file, then re-run. Don't hand-edit the output — the next export will overwrite it.
+
+   **Keeping a passage local.** Some lines are worth having in your portfolio for tools that stay on your machine but shouldn't be stored by Meta — candid notes about your boss, a decision you're still weighing. Wrap them, each marker on its own line:
+   ```
+   <!-- export:omit -->
+   - The weekly call with my manager rarely happens.
+   <!-- /export:omit -->
+   ```
+   The exporter leaves everything between the markers out, including any redaction warnings inside them, and still reports line numbers against your source file. An unclosed or stray marker stops the export with nothing written, so a typo can't quietly ship the passage. The exporter also drops unfilled `*[fill in: …]*` placeholders and turns links to other portfolio files into plain text, since neither means anything inside Muse.
 4. **Read both output files yourself** before they leave your machine. The redaction check is a safety net, not a guarantee.
 5. **Paste into Muse.** Open Assistant → Identity → Memory and replace the contents of `Memory.md`; do the same for `Soul.md`. Keep a copy of whatever Muse had there first.
 6. **Test it.** Ask Muse to do something it would get wrong without context — draft an email in your voice, plan your week around your hard constraints. Compare against a fresh, context-free chat.

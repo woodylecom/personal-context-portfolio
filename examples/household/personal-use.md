@@ -24,6 +24,8 @@ This portfolio covers a household, not a job. Everything below follows [`templat
 - **`operational-boundaries.md`** — this one matters *more* at home than at work. See the school rule in it.
 - **`unknowns.md`** — what's genuinely unsettled, plus what I've deliberately kept out and why.
 - **`voice-anti-examples.md`** — the do/don't pairs for anything drafted in my name.
+- **`dates-and-traditions.md`** — birthdays, holidays, traditions, and the one hard date, all month-level only, so reminders arrive with enough warning.
+- **`health-and-care.md`** — what caregiving requires of our week: my mother's Tuesday, who covers, who decides. Logistics only, per the second household rule below.
 
 I skipped nothing, but I built it in the module's suggested order: this file, then `identity.md`, `preferences-and-constraints.md`, and `team-and-relationships.md`, then the rest.
 

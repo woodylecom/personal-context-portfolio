@@ -4,7 +4,7 @@
 
 Two things. First, a mapping: the core ten templates speak in workplace language — roles, teams, projects, stakeholders — but every one of them has a personal-life reading, and this file shows you the translation so you can build a portfolio for your household, your family, or your life outside work without inventing new structure. Second, hard redaction rules for minors: if anyone described in your portfolio is a child, there are things that should never be written into a context file at all — not "redact before sharing," never written. The interview at the bottom produces a short filled-out file recording your mapping decisions and your household's standing redaction rules, so any agent working on family-related content loads the rules along with the context.
 
-This is one of five **optional modules** in this kit (see [`unknowns.md`](unknowns.md), [`voice-anti-examples.md`](voice-anti-examples.md), [`operational-boundaries.md`](operational-boundaries.md), [`current-state.md`](current-state.md)). The core ten files are a complete portfolio on their own — this adds more precision once you want it.
+This is one of seven **optional modules** in this kit (see [`unknowns.md`](unknowns.md), [`voice-anti-examples.md`](voice-anti-examples.md), [`operational-boundaries.md`](operational-boundaries.md), [`current-state.md`](current-state.md), [`dates-and-traditions.md`](dates-and-traditions.md), [`health-and-care.md`](health-and-care.md)). The core ten files are a complete portfolio on their own — this adds more precision once you want it.
 
 ---
 

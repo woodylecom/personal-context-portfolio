@@ -25,6 +25,8 @@ If your app turns out not to have editable `Memory.md`/`Soul.md` files, the same
 | `Soul.md` — how to work with you | `preferences-and-constraints`, `operational-boundaries`, `communication-style`, `voice-anti-examples`, `personal-use` | Rules and voice — things that should shape every reply. |
 | Opt-in (`--include`) → `Memory.md` | `team-and-relationships`, `decision-log` | Most third-party detail in the kit. Choose a redaction tier first (see [`team-and-relationships.md`](../templates/team-and-relationships.md)); roles-only is the safe default for anything stored with a third party. |
 
+`dates-and-traditions` and `health-and-care` are not exported to either file; the exporter lists them under "Not exported".
+
 Only `identity.md` and `preferences-and-constraints.md` are required — the [minimum load](../LOAD-PROTOCOL.md). Anything else missing is skipped.
 
 ## Step by Step

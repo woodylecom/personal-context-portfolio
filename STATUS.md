@@ -2,7 +2,7 @@
 
 ## DO THIS NEXT
 
-**M4 and M5 verified by team-qa 2026-11-19 (Q1); all five manifest milestones are complete.** M4 PASS (D1 closed). M5 first FAILed on one row in `Companion_Template`'s onboarding `manifest_rules.md` (it sent caregiving adopters to "no reference example" though the pinned kit ships `examples/household/`); Q1 repaired the row on the Board's "go" and team-qa re-ran M5: PASS, harness 8/8. Open, the Board's call: whether `Companion_Template` keeps its pin at 9000b1a or moves to 33bcdef (33bcdef adds two lines to `wiring/meta-muse.md` and changes nothing onboarding tells a fork; recommendation is to hold the pin).
+**M4 and M5 verified by team-qa 2026-11-19 (Q1); all five manifest milestones are complete.** M4 PASS (D1 closed). M5 first FAILed on one row in `Companion_Template`'s onboarding `manifest_rules.md` (it sent caregiving adopters to "no reference example" though the pinned kit ships `examples/household/`); Q1 repaired the row on the Board's "go" and team-qa re-ran M5: PASS, harness 8/8. Pin ruled 2026-11-19, Board: "hold the pin": `Companion_Template` stays pinned at 9000b1a (33bcdef only adds two lines to `wiring/meta-muse.md` and changes nothing onboarding tells a fork); move it only when the kit next changes something onboarding depends on.
 
 *Superseded 2026-11-19 (Q1):* this block said M4 was built and awaiting team-qa.
 

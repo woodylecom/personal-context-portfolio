@@ -41,6 +41,7 @@ Only `identity.md` and `preferences-and-constraints.md` are required — the [mi
    - blank templates it skipped,
    - stale files (`current-state.md` older than 10 days; other `evolving` files older than 30 — see [`MAINTENANCE.md`](../MAINTENANCE.md)),
    - lines that look like minors, medical, contact or government-ID details (heuristic — it prints file and line, never the text),
+   - dates written inside the text that are more than 60 days old,
    - outputs over the soft size budget (`--memory-budget`, `--soul-budget`; defaults 8,000 and 4,000 characters).
    Fix the *source* file, then re-run. Don't hand-edit the output — the next export will overwrite it.
 
@@ -50,7 +51,7 @@ Only `identity.md` and `preferences-and-constraints.md` are required — the [mi
    - The weekly call with my manager rarely happens.
    <!-- /export:omit -->
    ```
-   The exporter leaves everything between the markers out, including any redaction warnings inside them, and still reports line numbers against your source file. An unclosed or stray marker stops the export with nothing written, so a typo can't quietly ship the passage. The exporter also drops unfilled `*[fill in: …]*` placeholders and turns links to other portfolio files into plain text, since neither means anything inside Muse.
+   The exporter leaves everything between the markers out, including any redaction warnings inside them, and still reports line numbers against your source file. An unclosed or stray marker stops the export with nothing written, so a typo can't quietly ship the passage. The exporter also drops unfilled `*[fill in: …]*` placeholders and turns links to other portfolio files into plain text, since neither means anything inside Muse. Omitting is not updating: wrapping a stale passage hides it, but the facts around it still need to be current.
 4. **Read both output files yourself** before they leave your machine. The redaction check is a safety net, not a guarantee.
 5. **Paste into Muse.** Open Assistant → Identity → Memory and replace the contents of `Memory.md`; do the same for `Soul.md`. Keep a copy of whatever Muse had there first.
 6. **Test it.** Ask Muse to do something it would get wrong without context — draft an email in your voice, plan your week around your hard constraints. Compare against a fresh, context-free chat.
@@ -59,6 +60,7 @@ Only `identity.md` and `preferences-and-constraints.md` are required — the [mi
 
 - **The portfolio is the source of truth; Muse is a copy.** Muse also writes its own memories from conversations and Connectors. When it learns something new about you, update the portfolio file and re-export rather than letting the two drift.
 - **Re-export on the portfolio's cadence** — weekly if you rely on `current-state.md` / `current-projects.md`, otherwise after any real change.
+- **Only bump `updated` after reviewing the whole file.** A one-line edit that refreshes the stamp makes every older fact in that file look current. The exporter also warns about dates written inside the text ("as of 2026-04-22", or a date cell in a table) that are more than 60 days old, whatever the stamp says.
 - **Dates survive the paste.** Frontmatter doesn't, so the exporter turns each file's `updated`/`stability` into a visible "As of …" line, and `Soul.md` tells Muse that the conversation beats a stale file — and to say so, rather than silently work around it (the [conflict rule](../MAINTENANCE.md)).
 
 ## Tips

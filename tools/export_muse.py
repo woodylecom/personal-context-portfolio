@@ -43,6 +43,10 @@ What the export does, per source file:
   8. Drops unfilled template placeholders (*[fill in: ...]*) and turns
      links to other portfolio files or local paths into plain text, since
      neither means anything once pasted into Muse.
+  9. Warns about dates written inside the text ("as of 2026-04-22", or a
+     date cell in a table) that are much older than the export. A file's
+     `updated` stamp can be refreshed for a one-line edit while older facts
+     sit underneath it; this catches the facts the stamp would hide.
 
 Usage:
     python tools/export_muse.py PORTFOLIO_DIR [--out DIR] [--as-of YYYY-MM-DD]
@@ -96,6 +100,7 @@ DEFAULT_SOUL_BUDGET = 4000
 
 CURRENT_STATE_MAX_AGE_DAYS = 10  # templates/current-state.md staleness rule
 EVOLVING_MAX_AGE_DAYS = 30
+INTEXT_DATE_MAX_AGE_DAYS = 60
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 FIELD_RE = re.compile(r"^(\w+):\s*(.+?)\s*$", re.MULTILINE)
@@ -109,6 +114,8 @@ PLACEHOLDER_RE = re.compile(r"\s*\*\[fill in:[^\]]*\]\*")
 BARE_BULLET_RE = re.compile(r"^\s*(?:[-*]|\d+\.)\s*$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 BLANK_RUN_RE = re.compile(r"\n{3,}")
+# "as of 2026-04-22", "As of: 2026-04-22", or a table row ending in a date cell.
+INTEXT_DATE_RE = re.compile(r"(?:\bas of:?\s*|\|\s*)(\d{4}-\d{2}-\d{2})(?=\s*(?:\||\)|,|\.|;|\s|$))", re.IGNORECASE)
 
 # Heuristic redaction checks: (rule name, pattern). Kept deliberately
 # narrow so warnings stay readable; they flag lines for a human to check.
@@ -214,6 +221,18 @@ def localize(body: str) -> str:
     return BLANK_RUN_RE.sub("\n\n", "\n".join(out))
 
 
+def stale_intext_dates(label: str, body: str, line_offset: int, as_of: date) -> list[str]:
+    """Flag in-text dates far older than the export, one warning per line."""
+    findings = []
+    for lineno, line in enumerate(body.splitlines(), start=line_offset + 1):
+        ages = [age for d in INTEXT_DATE_RE.findall(line)
+                if (age := age_in_days(d, as_of)) is not None and age > INTEXT_DATE_MAX_AGE_DAYS]
+        if ages:
+            findings.append(f"{label}:{lineno}: in-text date is {max(ages)} days old — reconfirm the fact, "
+                            "whatever the file's 'updated' stamp says")
+    return findings
+
+
 def redaction_findings(name: str, body: str, line_offset: int) -> list[str]:
     findings = []
     for lineno, line in enumerate(body.splitlines(), start=line_offset + 1):
@@ -249,6 +268,7 @@ def build_section(name: str, path: Path, as_of: date, warnings: list[str],
 
     body = blank_omitted(label, body, line_offset, errors)
     warnings.extend(redaction_findings(label, body, line_offset))
+    warnings.extend(stale_intext_dates(label, body, line_offset, as_of))
 
     body = demote_headings(localize(body).strip())
     if updated:

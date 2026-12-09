@@ -23,7 +23,7 @@ Ten files, each covering a different dimension of who you are and how you work:
 | [`domain-knowledge.md`](templates/domain-knowledge.md) | What you know that a general-purpose AI doesn't |
 | [`decision-log.md`](templates/decision-log.md) | How you make decisions, with real examples |
 
-These ten are a complete, usable portfolio on their own. Five **optional modules** — [`unknowns.md`](templates/unknowns.md), [`voice-anti-examples.md`](templates/voice-anti-examples.md), [`operational-boundaries.md`](templates/operational-boundaries.md), [`current-state.md`](templates/current-state.md), [`personal-use.md`](templates/personal-use.md) — add more precision once you want it; see [`LOAD-PROTOCOL.md`](LOAD-PROTOCOL.md) for what they cover and when to load them. `templates/personal-use.md` is also where the kit's guidance for personal and family portfolios lives — including hard redaction rules for anything that describes a child.
+These ten are a complete, usable portfolio on their own. Seven **optional modules** — [`unknowns.md`](templates/unknowns.md), [`voice-anti-examples.md`](templates/voice-anti-examples.md), [`operational-boundaries.md`](templates/operational-boundaries.md), [`current-state.md`](templates/current-state.md), [`personal-use.md`](templates/personal-use.md), [`dates-and-traditions.md`](templates/dates-and-traditions.md), [`health-and-care.md`](templates/health-and-care.md) — add more precision once you want it; see [`LOAD-PROTOCOL.md`](LOAD-PROTOCOL.md) for what they cover and when to load them. `templates/personal-use.md` is also where the kit's guidance for personal and family portfolios lives — including hard redaction rules for anything that describes a child. Two more personal-life modules build on it: `dates-and-traditions.md` (birthdays, holidays, traditions and lead times, with month-level dates only for anyone under 18) and `health-and-care.md` (caregiving logistics and care preferences — structured so it has no place for a diagnosis, medication or provider name, for anyone).
 
 ## Design Principles
 
@@ -61,17 +61,21 @@ personal-context-portfolio/
 ├── CONVENTIONS.md               ← voice + formatting decisions that apply kit-wide
 ├── LOAD-PROTOCOL.md             ← minimum load + task-based context for agents
 ├── templates/                   ← empty templates with interview protocols: the core ten (see
-│                                   "What's In It" above) plus five optional modules
+│                                   "What's In It" above) plus seven optional modules
 │                                   (unknowns.md, voice-anti-examples.md, operational-boundaries.md,
-│                                   current-state.md, personal-use.md) and _frontmatter.md, the
+│                                   current-state.md, personal-use.md, dates-and-traditions.md,
+│                                   health-and-care.md) and _frontmatter.md, the
 │                                   updated/stability/scope convention
 ├── tools/
 │   ├── validate.py              ← frontmatter + local-link validator
 │   └── export_muse.py           ← builds Meta Muse Memory.md + Soul.md from a filled portfolio
-├── examples/                    ← filled-out examples for three personas
+├── examples/                    ← filled-out examples for four personas
 │   ├── knowledge-worker/          (canonical frontmatter example)
 │   ├── executive/
-│   └── entrepreneur/
+│   ├── entrepreneur/
+│   └── household/                 (personal/family life — the worked example of
+│                                   personal-use.md: household labels + minors redaction,
+│                                   plus dates-and-traditions.md and health-and-care.md)
 ├── wiring/                      ← guides for connecting your portfolio to AI tools
 │   ├── mcp-resource.md            (worked filesystem MCP config)
 │   ├── cursor.md

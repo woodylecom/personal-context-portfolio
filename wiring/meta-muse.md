@@ -25,6 +25,8 @@ If your app turns out not to have editable `Memory.md`/`Soul.md` files, the same
 | `Soul.md` — how to work with you | `preferences-and-constraints`, `operational-boundaries`, `communication-style`, `voice-anti-examples`, `personal-use` | Rules and voice — things that should shape every reply. |
 | Opt-in (`--include`) → `Memory.md` | `team-and-relationships`, `decision-log` | Most third-party detail in the kit. Choose a redaction tier first (see [`team-and-relationships.md`](../templates/team-and-relationships.md)); roles-only is the safe default for anything stored with a third party. |
 
+`dates-and-traditions` and `health-and-care` are not exported to either file; the exporter lists them under "Not exported".
+
 Only `identity.md` and `preferences-and-constraints.md` are required — the [minimum load](../LOAD-PROTOCOL.md). Anything else missing is skipped.
 
 ## Step by Step
@@ -42,23 +44,17 @@ Only `identity.md` and `preferences-and-constraints.md` are required — the [mi
    - dates written inside the text that are more than 60 days old,
    - outputs over the soft size budget (`--memory-budget`, `--soul-budget`; defaults 8,000 and 4,000 characters).
    Fix the *source* file, then re-run. Don't hand-edit the output — the next export will overwrite it.
+
+   **Keeping a passage local.** Some lines are worth having in your portfolio for tools that stay on your machine but shouldn't be stored by Meta — candid notes about your boss, a decision you're still weighing. Wrap them, each marker on its own line:
+   ```
+   <!-- export:omit -->
+   - The weekly call with my manager rarely happens.
+   <!-- /export:omit -->
+   ```
+   The exporter leaves everything between the markers out, including any redaction warnings inside them, and still reports line numbers against your source file. An unclosed or stray marker stops the export with nothing written, so a typo can't quietly ship the passage. The exporter also drops unfilled `*[fill in: …]*` placeholders and turns links to other portfolio files into plain text, since neither means anything inside Muse. Omitting is not updating: wrapping a stale passage hides it, but the facts around it still need to be current.
 4. **Read both output files yourself** before they leave your machine. The redaction check is a safety net, not a guarantee.
 5. **Paste into Muse.** Open Assistant → Identity → Memory and replace the contents of `Memory.md`; do the same for `Soul.md`. Keep a copy of whatever Muse had there first.
 6. **Test it.** Ask Muse to do something it would get wrong without context — draft an email in your voice, plan your week around your hard constraints. Compare against a fresh, context-free chat.
-
-## Keeping Things Out of the Export
-
-Some passages belong in your portfolio but not with a third party — candid notes about a manager, staffing detail, local file paths. Wrap them so local tools still see them but the export leaves them out:
-
-```
-<!-- export:omit -->
-Anything here stays in the portfolio and never reaches Memory.md or Soul.md.
-<!-- /export:omit -->
-```
-
-Each marker goes on its own line. An unclosed block or a marker in the middle of a line is an error, and the exporter writes nothing until it's fixed. Unfilled template placeholders (`*[fill in: ...]*`) are dropped automatically, and links to other portfolio files become plain text.
-
-Omitting is not updating: wrapping a stale section hides it, but the facts around it still need to be current.
 
 ## Keeping It Accurate
 

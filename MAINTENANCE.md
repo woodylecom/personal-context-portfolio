@@ -13,6 +13,7 @@ Your portfolio is only useful if it's accurate. A stale file that confidently te
 | `domain-knowledge.md` | Rare | Durable, structural knowledge. Update when your domain itself changes, not on a schedule. |
 | `identity.md` / `role-and-responsibilities.md` | Rare | Structural files. Re-check after a role change, promotion, or major shift in what you do — not on a calendar. |
 | `communication-style.md` / `preferences-and-constraints.md` | Rare, but worth a re-read after strong feedback (e.g., "your AI drafts still sound off") | Small drift accumulates; a periodic sanity check catches it. |
+| `dates-and-traditions.md` (optional module) | Yearly, plus whenever a date or tradition is added or retired | Its own `cadence:` is yearly; most of it repeats each year, but a stale date or a dropped tradition is a confident wrong reminder. |
 | `decision-log.md` | Append-only, whenever you make a decision worth remembering | Add entries — don't rewrite old ones. The log's value is the history. |
 
 **Rule of thumb:** if a file is time-sensitive (active projects, current state), staleness is disqualifying — treat it as untrustworthy past its expected cadence. If a file is structural (identity, domain knowledge), staleness is more forgiving, but still check it after any real change.
